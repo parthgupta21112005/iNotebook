@@ -2,27 +2,30 @@ import { useState } from "react";
 import NoteContext from "./noteContext";
 
 const NoteState = (props) => {
-    // Agar hame s1 ko kisi dusre folder ke andar ke ander bhejna ho to bar bar props ka istemaal karna padega jaise s1
-    // Lekin agar context api ka istemaal kare toh bas import karna hai jaha pe jaroorat hai
-    const s1 = {
-        "name": "Parth",
-        "class": "5b"
-    }
-    const [state, setstate] = useState(s1)//usestate change karne ke liye
-    // Update function update karne ke liye
-    const update = () => {
-        setTimeout(() => {
-            setstate({
-                "name": "Ujjwal",
-                "class": "10a"
-            })
-        }, 1000);
-    }
+    const notesInitial = [
+        {
+            "_id": "69f8d3de32dfec8a362eb2b7",
+            "user": "69f2edb48aea42cd00a89ab2",
+            "title": "My New Note",
+            "description": "Please wake up and see notes",
+            "tag": "Youtube",
+            "date": "2026-05-04T17:14:06.358Z",
+            "__v": 0
+        },
+        {
+            "_id": "69f8d3f532dfec8a362eb2b8",
+            "user": "69f2edb48aea42cd00a89ab2",
+            "title": "My lifestyle",
+            "description": "Hello i am parth",
+            "tag": "Youtube",
+            "date": "2026-05-04T17:14:29.900Z",
+            "__v": 0
+        }
+    ]
+    const [notes, setnotes] = useState(notesInitial)
     return (
-        // ye notecontext provider state or update ki value ko import ki help se about me pahuchayega
-        // sare children iske ander aayenage
-        <NoteContext.Provider value={{ state:state, update:update }}>
-            {props.children} 
+        <NoteContext.Provider value={{notes, setnotes}}>
+            {props.children}
         </NoteContext.Provider>
     )
 }
