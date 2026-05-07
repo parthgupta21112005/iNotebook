@@ -1,14 +1,9 @@
-import React, {useEffect} from 'react'
+import React from 'react'
 import { Link } from "react-router";
 import { useLocation } from 'react-router-dom';
 
 const Navbar = () => {
     let location = useLocation();
-
-    useEffect(() => {
-        // Google Analytics
-        console.log(location.pathname);
-    }, [location]);
 
     return (
         <>
