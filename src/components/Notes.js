@@ -2,12 +2,21 @@ import React, { useContext, useEffect, useRef, useState } from 'react'
 import NoteContext from '../context/notes/noteContext';
 import { Noteitem } from './Noteitem';
 import Addnote from './Addnote';
+import { useNavigate } from 'react-router-dom';
 
-export const Notes = () => {
+
+export const Notes = (props) => {
     const context = useContext(NoteContext);
+    let navigate = useNavigate();
     const { notes, getnotes, editnote } = context;
     useEffect(() => {
-        getnotes();
+        if(localStorage.getItem('token')){
+            getnotes();
+        }
+        else{
+            navigate("/login")
+        }
+
         // eslint-disable-next-line
     }, [])
     const ref = useRef(null);
@@ -22,6 +31,7 @@ export const Notes = () => {
     const handleClick = (e) => {
         editnote(note.id, note.etitle, note.edescription, note.etag);
         refClose.current.click();
+        props.showAlert("Updated successfully","success");
     }
 
     const onChange = (e) => {
@@ -29,7 +39,7 @@ export const Notes = () => {
     }
     return (
         <>
-            <Addnote />
+            <Addnote showAlert={props.showAlert}/>
             <button ref={ref} type="button" className="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#exampleModal">
                 Launch demo modal
             </button>
@@ -71,7 +81,7 @@ export const Notes = () => {
                         {notes.length === 0 && 'No notes to be display'}
                     </div>
                     {notes.map((note) => {
-                        return <Noteitem Key={note._id} updateNote={updateNote} note={note} />
+                        return <Noteitem Key={note._id} updateNote={updateNote} showAlert={props.showAlert} note={note} />
                     })}
                 </div>
             </div>
