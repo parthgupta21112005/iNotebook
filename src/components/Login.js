@@ -15,7 +15,7 @@ export const Login = (props) => {
                 console.error("Error:", error);
             }
         }
-        const request1 = new Request("http://localhost:5000/api/auth/login", {
+        const request1 = new Request("https://inotebook-7h67.onrender.com/api/auth/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
