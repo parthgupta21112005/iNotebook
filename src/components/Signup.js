@@ -16,7 +16,7 @@ export const Signup = (props) => {
         console.error("Error:", error);
       }
     }
-    const request1 = new Request("https://inotebook-7h67.onrender.com/api/auth/createuser", {
+    const request1 = new Request(`${process.env.REACT_APP_BACKEND_URL}/api/auth/createuser`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

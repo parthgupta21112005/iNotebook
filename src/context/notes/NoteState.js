@@ -2,7 +2,7 @@ import { useState } from "react";
 import NoteContext from "./noteContext";
 
 const NoteState = (props) => {
-    const host = "https://inotebook-7h67.onrender.com"
+    const host = process.env.REACT_APP_BACKEND_URL
     const notesInitial = []
     async function post(request) {
         try {
