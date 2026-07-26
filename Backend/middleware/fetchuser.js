@@ -1,5 +1,5 @@
 var jwt = require('jsonwebtoken');
-const JWT_SECRET="Parthisagoodboy";
+const JWT_SECRET=process.env.JWT_SECRET;
 const fetchuser = (req,res,next)=>{
     //get the user from the gwt token and append and id to req object
     const token=req.header('auth-token');

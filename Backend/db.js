@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const mongoURI = "mongodb://localhost:27017/iNotebook"; // apna URI yahan daalo
+const mongoURI = process.env.MONGODB_URI;
 
 const connectToMongo = async () => {
   mongoose.connect(mongoURI).then(()=>console.log("Connected")).catch((e)=>console.log(e.message))

@@ -5,7 +5,7 @@ const { body, validationResult } = require('express-validator');
 const bcrypt = require('bcryptjs')
 var jwt = require('jsonwebtoken');
 var fetchuser = require('../middleware/fetchuser');
-const JWT_SECRET = "Parthisagoodboy";
+const JWT_SECRET = process.env.JWT_SECRET
 
 //Route1: Authenticate a user using: POST "/api/auth/createuser".No login required
 router.post('/createuser', [
@@ -30,11 +30,6 @@ router.post('/createuser', [
             email: req.body.email,
             password: secPass
         })
-
-        // .then(user => res.json(user))
-        // .catch(err=>{console.log(err)
-        //     res.json({error: 'Please enter a unique value for email',message: err.message})
-        // });
         const data = {
             user:{
                 id: user.id
@@ -46,7 +41,7 @@ router.post('/createuser', [
         // res.json(user);
     } catch (error) {
         console.error(error.message);
-        res.status(500).send("Internals server error occured")
+        res.status(500).json({ success: false, error: "Internal server error occurred" })
     }
 })
 
@@ -65,7 +60,7 @@ router.post('/login', [
         let user = await User.findOne({ email });
         if (!user) {
             success=false;
-            return res.status(400).json({ errors: "Please try to login with correct credentials" });
+            return res.status(400).json({ success, errors: "Please try to login with correct credentials" });
 
         }
         const passwordCompare = await bcrypt.compare(password, user.password);
@@ -83,7 +78,7 @@ router.post('/login', [
         res.send({ success, authtoken })
     } catch (error) {
         console.error(error.message);
-        res.status(500).send("Internals server error occured")
+        res.status(500).json({ success: false, error: "Internal server error occurred" })
     }
 
 })
@@ -95,7 +90,7 @@ router.post('/getuser', fetchuser, async (req, res) => {
         res.send(user);
     } catch (error) {
         console.error(error.message);
-        res.status(500).send("Internals server error occured")
+        res.status(500).json({ success: false, error: "Internal server error occurred" })
     }
 })
 
