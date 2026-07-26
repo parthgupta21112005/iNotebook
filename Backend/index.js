@@ -14,3 +14,6 @@ app.use(express.json())
 app.use('/api/auth',require('./routes/auth')); //auth file ko /api/auth se thunderclient pe check kar sakte hai
 app.use('/api/notes',require('./routes/notes'));//notes file ko /api/notes se thunderclient pe check kar sakte hai
 
+app.listen(port, '0.0.0.0', () => {
+  console.log(`iNotebook backend listening on port ${port}`)
+})
